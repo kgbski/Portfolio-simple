@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Krzysztof B. | Full-Stack Developer Portfolio</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+<!-- AOS Animate On Scroll -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+<!-- Simple Icons CDN for tech stack icons -->
+<script src="https://cdn.jsdelivr.net/npm/simple-icons@latest"></script>
+
+<style>
+  :root {
+    --clr-primary: #4f46e5;
+    --clr-bg-light: #f9fafb;
+    --clr-bg-dark: #121212;
+    --clr-text-light: #111827;
+    --clr-text-dark: #f3f4f6;
+    --clr-accent: #7c3aed;
+    --clr-border-light: #e5e7eb;
+    --clr-border-dark: #2c2c2c;
+    --transition: 0.3s ease-in-out;
+  }
+  /* Dark/Light mode */
+  html.light {
+    background-color: var(--clr-bg-light);
+    color: var(--clr-text-light);
+  }
+  html.dark {
+    background-color: var(--clr-bg-dark);
+    color: var(--clr-text-dark);
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+    margin: 0; padding: 0;
+    line-height: 1.6;
+    transition: background-color var(--transition), color var(--transition);
+  }
+  a {
+    color: var(--clr-primary);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  a:hover {
+    color: var(--clr-accent);
+  }
+  /* Container */
+  .container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 2rem 1rem;
+  }
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+  }
+  /* Theme toggle */
+  .theme-toggle {
+    cursor: pointer;
+    background: none;
+    border: 2px solid var(--clr-primary);
+    color: var(--clr-primary);
+    border-radius: 30px;
+    padding: 0.3rem 1rem;
+    font-weight: 600;
+    transition: all var(--transition);
+  }
+  .theme-toggle:hover {
+    background-color: var(--clr-primary);
+    color: white;
+  }
+
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    padding: 4rem 1rem 6rem;
+    position: relative;
+  }
+  .avatar-wrapper {
+    width: 160px;
+    height: 160px;
+    margin: auto;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow:
+      0 0 15px 3px var(--clr-primary),
+      0 0 30px 5px var(--clr-accent);
+    transition: box-shadow var(--transition);
+  }
+  html.dark .avatar-wrapper {
+    box-shadow:
+      0 0 20px 5px var(--clr-accent),
+      0 0 40px 10px var(--clr-primary);
+  }
+  .avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  h1 {
+    font-size: 2.8rem;
+    margin: 1rem 0 0.25rem;
+    font-weight: 800;
+  }
+  h2 {
+    font-weight: 600;
+    color: var(--clr-primary);
+    margin-bottom: 2rem;
+  }
+
+  /* Tech stack icons grid */
+  .tech-stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(80px,1fr));
+    gap: 1.8rem;
+    justify-items: center;
+    margin-top: 1rem;
+    margin-bottom: 4rem;
+  }
+  .tech-icon {
+    width: 60px;
+    height: 60px;
+    filter: var(--icon-filter);
+    transition: filter 0.3s ease;
+  }
+  html.light .tech-icon {
+    --icon-filter: drop-shadow(0 0 2px rgba(0,0,0,0.15));
+  }
+  html.dark .tech-icon {
+    --icon-filter: drop-shadow(0 0 2px rgba(255,255,255,0.5));
+  }
+  .tech-name {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  /* Hover effect for icons */
+  .tech-icon:hover {
+    filter: drop-shadow(0 0 6px var(--clr-accent));
+  }
+
+  /* About Section */
+  .about {
+    max-width: 700px;
+    margin: auto;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* Work Experience Timeline */
+  .work-experience {
+    max-width: 700px;
+    margin: 0 auto 4rem;
+  }
+  .work-experience h2 {
+    margin-bottom: 1.5rem;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 3px solid var(--clr-primary);
+  }
+  .timeline-item {
+    margin-bottom: 2rem;
+    position: relative;
+    padding-left: 1rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    background-color: var(--clr-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--clr-accent);
+  }
+  .timeline-item h3 {
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+  }
+  .timeline-item span {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--clr-accent);
+  }
+  .timeline-item p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    color: inherit;
+  }
+
+  /* Contact Section */
+  .contact {
+    max-width: 400px;
+    margin: 3rem auto 4rem;
+    background: var(--clr-primary);
+    border-radius: 15px;
+    padding: 2rem;
+    color: white;
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+  }
+  .contact h3 {
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .contact form {
+    display: flex;
+    flex-direction: column;
+  }
+  .contact input, .contact textarea {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .contact input:focus, .contact textarea:focus {
+    outline: 2px solid var(--clr-accent);
+  }
+  .contact textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  .contact button {
+    background: white;
+    color: var(--clr-primary);
+    border: none;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color var(--transition);
+  }
+  .contact button:hover {
+    background-color: var(--clr-accent);
+    color: white;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2rem 1rem 4rem;
+    font-size: 0.9rem;
+    color: var(--clr-primary);
+  }
+
+  /* Subtle background shapes */
+  .background-shapes {
+    position: fixed;
+    top: 20%;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle at center, var(--clr-primary) 0%, transparent 70%);
+    filter: blur(140px);
+    z-index: -1;
+    opacity: 0.15;
+    transition: opacity var(--transition);
+  }
+  html.dark .background-shapes {
+    background: radial-gradient(circle at center, var(--clr-accent) 0%, transparent 70%);
+    opacity: 0.3;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 2.2rem;
+    }
+    .avatar-wrapper {
+      width: 120px;
+      height: 120px;
+    }
+    .tech-stack {
+      grid-template-columns: repeat(auto-fit,minmax(60px,1fr));
+      gap: 1.2rem;
+    }
+    .work-experience {
+      padding-left: 15px;
+    }
+    .timeline {
+      border-left-width: 2px;
+      padding-left: 20px;
+    }
+    .timeline-item::before {
+      left: -10px;
+      width: 12px;
+      height: 12px;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="background-shapes"></div>
+
+  <header class="container">
+    <div class="logo">Krzysztof B.</div>
+    <button class="theme-toggle" aria-label="Toggle Dark/Light Theme">Dark Mode</button>
+  </header>
+
+  <section class="hero container" data-aos="fade-up" data-aos-duration="1200">
+    <div class="avatar-wrapper" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="200">
+      <img src="./Krzysztof.jpg" alt="Krzysztof B. Avatar" />
+    </div>
+    <h1 data-aos="fade-up" data-aos-delay="600">Krzysztof Bednarczuk</h1>
+    <h2 data-aos="fade-up" data-aos-delay="700">Full-Stack Developer & Software Engineer</h2>
+    <p class="about" data-aos="fade-up" data-aos-delay="800">
+      I specialize in building modern, scalable, and high-performing applications using a broad set of technologies, including MERN stack, Next.js, PHP, Laravel, Vue, TypeScript, and popular CMS like WordPress, Shopify, and Wix.
+    </p>
+  </section>
+
+  <section class="container" aria-label="Technologies I work with" >
+    <h2 data-aos="fade-right" data-aos-duration="1000">My Tech Stack</h2>
+    <div class="tech-stack" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/react/61DAFB" alt="React" title="React" /><div class="tech-name">React</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/nextdotjs/000000" alt="Next.js" title="Next.js" /><div class="tech-name">Next.js</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/node.js/339933" alt="Node.js" title="Node.js" /><div class="tech-name">Node.js</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/mongodb/47A248" alt="MongoDB" title="MongoDB" /><div class="tech-name">MongoDB</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript" title="JavaScript" /><div class="tech-name">JavaScript</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" title="TypeScript" /><div class="tech-name">TypeScript</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/php/777BB4" alt="PHP" title="PHP" /><div class="tech-name">PHP</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/laravel/FF2D20" alt="Laravel" title="Laravel" /><div class="tech-name">Laravel</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/vue.js/4FC08D" alt="Vue.js" title="Vue.js" /><div class="tech-name">Vue.js</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress" title="WordPress" /><div class="tech-name">WordPress</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/shopify/96BF48" alt="Shopify" title="Shopify" /><div class="tech-name">Shopify</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/wix/000000" alt="Wix" title="Wix" /><div class="tech-name">Wix</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="Tailwind CSS" title="Tailwind CSS" /><div class="tech-name">Tailwind CSS</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/bootstrap/7952B3" alt="Bootstrap" title="Bootstrap" /><div class="tech-name">Bootstrap</div></div>
+      <div><img class="tech-icon" src="https://cdn.simpleicons.org/material-ui/0081CB" alt="MUI" title="Material UI" /><div class="tech-name">MUI</div></div>
+    </div>
+  </section>
+
+  <section class="container" data-aos="fade-up" data-aos-duration="1000" style="margin-bottom:4rem;">
+    <h2>About Me</h2>
+    <p>
+      With 15+ years of hands-on experience, I build modern, scalable web applications with clean UI/UX and robust backend logic.
+      I’m passionate about collaborating with clients to deliver high-quality software that drives real business impact.
+    </p>
+  </section>
+
+  <!-- Work Experience Section -->
+  <section class="work-experience container" aria-label="Work Experience" data-aos="fade-up" data-aos-duration="1200">
+    <h2>Work Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Flight Operations Analyst | SkyWest Airlines</h3>
+        <span>Oct 2024 – Present</span>
+        <p>
+          Collect, analyze, and present flight data to improve operational efficiency. Use Tableau and PowerBI to visualize data and provide actionable insights to management.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h3>Quality Assurance Auditor | SkyWest Airlines</h3>
+        <span>Sep 2024 – Oct 2024</span>
+        <p>
+          Conducted internal and external audits across flight operations to ensure compliance with industry standards and safety protocols.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h3>FDA Regulatory Consultant Manager | Prolifix Nutrition</h3>
+        <span>Sep 2024 – Present (Part-time)</span>
+        <p>
+          Managed regulatory compliance and quality control for FDA standards to support nutrition product development.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h3>Quality Control Manager | Prolifix Nutrition</h3>
+        <span>Dec 2023 – Sep 2024</span>
+        <p>
+          Led quality control efforts to maintain high standards in manufacturing processes and product safety.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h3>Quality Assurance Engineer | Oracle</h3>
+        <span>Aug 2016 – Jun 2022</span>
+        <p>
+          Automated and manual software testing for enterprise applications, collaborating with cross-functional teams to improve product quality.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h3>Software Quality Assurance Engineer | Oracle Textura</h3>
+        <span>Jan 2016 – Jun 2022</span>
+        <p>
+          Developed test plans and cases, performed audits, and ensured software reliability in the construction software domain.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h3>General Computer Support | Self-Employed</h3>
+        <span>Feb 1999 – Dec 2015</span>
+        <p>
+          Provided networking, troubleshooting, hardware and software installation/support, and customer service to local clients.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact container" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200" aria-label="Contact form">
+    <h3>Contact Me</h3>
+    <form action="https://formspree.io/f/movwzqvv" method="POST" >
+      <input type="text" name="name" placeholder="Your full name" required />
+      <input type="email" name="_replyto" placeholder="Your email address" required />
+      <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Krzysztof B. All rights reserved.
+  </footer>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true });
+
+    // Dark/Light toggle logic
+    const themeToggle = document.querySelector('.theme-toggle');
+    const htmlEl = document.documentElement;
+
+    function setTheme(theme) {
+      htmlEl.className = theme;
+      themeToggle.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      localStorage.setItem('theme', theme);
+    }
+
+    // On page load, check saved theme or system preference
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      setTheme(savedTheme);
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(htmlEl.className === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
